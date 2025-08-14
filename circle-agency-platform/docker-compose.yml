@@ -1,0 +1,100 @@
+version: '3.8'
+
+services:
+  # Agency Backend (Django REST API)
+  agency-backend:
+    build:
+      context: ./agency-backend
+      dockerfile: Dockerfile
+    container_name: circle-agency-backend
+    ports:
+      - "8002:8000"  # Отдельный порт для agency API
+    volumes:
+      - ./agency-backend:/app
+      - ../circle-backend/media:/app/media  # Общая папка media с основным Circle
+    environment:
+      - DEBUG=1
+      - DATABASE_URL=postgresql://circle_user:circle_password@db:5432/circle_db
+      - REDIS_URL=redis://redis:6379/1
+      - SECRET_KEY=agency-platform-secret-key-for-development
+      - ALLOWED_HOSTS=localhost,127.0.0.1,api.platform.circles.uz
+      - CORS_ALLOWED_ORIGINS=http://localhost:3001,https://platform.circles.uz
+    depends_on:
+      - db
+      - redis
+    networks:
+      - circle_network
+
+  # Agency Frontend (Next.js Admin Panel)
+  agency-frontend:
+    build:
+      context: ./agency-frontend
+      dockerfile: Dockerfile
+    container_name: circle-agency-frontend
+    ports:
+      - "3001:3000"  # Отдельный порт для agency frontend
+    volumes:
+      - ./agency-frontend:/app
+      - /app/node_modules
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8002/api
+      - NEXT_PUBLIC_APP_NAME=Circle Agency Platform
+      - NEXT_PUBLIC_DOMAIN=platform.circles.uz
+    depends_on:
+      - agency-backend
+    networks:
+      - circle_network
+
+  # Используем существующую БД PostgreSQL (общую с основным Circle)
+  db:
+    image: postgres:15-alpine
+    container_name: circle_postgres
+    environment:
+      - POSTGRES_DB=circle_db
+      - POSTGRES_USER=circle_user
+      - POSTGRES_PASSWORD=circle_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - circle_network
+
+  # Redis (общий с основным Circle)
+  redis:
+    image: redis:7-alpine
+    container_name: circle_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - circle_network
+
+  # Celery Worker для фоновых задач agency platform
+  agency-worker:
+    build:
+      context: ./agency-backend
+      dockerfile: Dockerfile
+    container_name: circle-agency-worker
+    command: celery -A agency_platform worker -l info
+    volumes:
+      - ./agency-backend:/app
+    environment:
+      - DEBUG=1
+      - DATABASE_URL=postgresql://circle_user:circle_password@db:5432/circle_db
+      - REDIS_URL=redis://redis:6379/1
+    depends_on:
+      - db
+      - redis
+    networks:
+      - circle_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  circle_network:
+    driver: bridge

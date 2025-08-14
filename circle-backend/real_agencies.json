@@ -1,0 +1,68 @@
+[
+  {
+    "model": "agencies.travelagency",
+    "pk": 10,
+    "fields": {
+      "name": "Go Travel",
+      "description": "Комфортные и семейные туры",
+      "website": "",
+      "email": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "agencies.travelagency",
+    "pk": 12,
+    "fields": {
+      "name": "Poehali",
+      "description": "Групповые и молодежные туры",
+      "website": "",
+      "email": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "agencies.travelagency",
+    "pk": 11,
+    "fields": {
+      "name": "Tracker",
+      "description": "Треккинг и пешие походы",
+      "website": "",
+      "email": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "agencies.travelagency",
+    "pk": 8,
+    "fields": {
+      "name": "Travel Nation",
+      "description": "Культурные и исторические туры",
+      "website": "",
+      "email": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "agencies.travelagency",
+    "pk": 7,
+    "fields": {
+      "name": "Vezdekhodi",
+      "description": "Приключенческие туры и активный отдых",
+      "website": "",
+      "email": "",
+      "is_active": true
+    }
+  },
+  {
+    "model": "agencies.travelagency",
+    "pk": 9,
+    "fields": {
+      "name": "Wolf Travel",
+      "description": "Экстремальные и горные туры",
+      "website": "",
+      "email": "",
+      "is_active": true
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{% extends "admin/change_form.html" %}
+
+{% block admin_change_form_document_ready %}
+{{ block.super }}
+
+<script>
+console.log('🔍 DEBUGGING FORM SUBMISSION');
+
+// Перехватываем отправку формы для отладки
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            console.log('📤 FORM SUBMIT DEBUG:');
+            const formData = new FormData(form);
+            for (let [key, value] of formData.entries()) {
+                console.log(`   ${key}: ${value}`);
+            }
+            
+            // НЕ БЛОКИРУЕМ ОТПРАВКУ, просто логируем
+        });
+    }
+});
+</script>
+
+{% endblock %}

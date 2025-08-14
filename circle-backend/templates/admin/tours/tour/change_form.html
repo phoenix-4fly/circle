@@ -1,0 +1,121 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+
+{% block object-tools-items %}
+{{ block.super }}
+{% if original and original.pk %}
+    {% if original.program %}
+        <li>
+            <a href="{% url 'admin:tours_tourprogram_change' original.program.pk %}" class="addlink">
+                🎯 Редактировать программу тура
+            </a>
+        </li>
+    {% else %}
+        <li>
+            <a href="{% url 'admin:tours_tourprogram_add' %}?tour={{ original.pk }}" class="addlink">
+                ➕ Создать программу тура
+            </a>
+        </li>
+    {% endif %}
+    <li>
+        <a href="{% url 'admin:tours_tourprogramday_changelist' %}?program__tour__id__exact={{ original.pk }}" class="viewlink">
+            📅 Управлять днями программы
+        </a>
+    </li>
+{% endif %}
+{% endblock %}
+
+{% block admin_change_form_document_ready %}
+{{ block.super }}
+<script type="text/javascript">
+(function($) {
+    $(document).ready(function() {
+        // Добавляем информационный блок о программе
+        {% if original and original.program %}
+        var programInfo = 
+            '<div class="module aligned" style="margin-top: 20px; background: #e8f5e8; border: 1px solid #4caf50; border-radius: 5px;">' +
+            '<h2 style="background: #4caf50; color: white; margin: 0; padding: 10px;">📋 Программа тура</h2>' +
+            '<div style="padding: 15px;">' +
+            '<p><strong>Статус:</strong> ✅ Программа создана</p>' +
+            '<p><strong>Дней в программе:</strong> {{ original.program.total_days }}</p>' +
+            '<p><strong>Обзор:</strong> {{ original.program.overview|default:"Не указан" }}</p>' +
+            {% if original.program.important_notes %}
+            '<p><strong>Важные заметки:</strong> {{ original.program.important_notes }}</p>' +
+            {% endif %}
+            '<div style="margin-top: 10px;">' +
+            '<a href="{% url 'admin:tours_tourprogram_change' original.program.pk %}" class="button" style="background: #4caf50; color: white; text-decoration: none; padding: 8px 16px; border-radius: 3px; margin-right: 10px;">🎯 Редактировать программу</a>' +
+            '<a href="{% url 'admin:tours_tourprogramday_changelist' %}?program__tour__id__exact={{ original.pk }}" class="button" style="background: #2196f3; color: white; text-decoration: none; padding: 8px 16px; border-radius: 3px;">📅 Управлять днями</a>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
+        {% else %}
+        var programInfo = 
+            '<div class="module aligned" style="margin-top: 20px; background: #fff3cd; border: 1px solid #ffc107; border-radius: 5px;">' +
+            '<h2 style="background: #ffc107; color: #856404; margin: 0; padding: 10px;">⚠️ Программа тура</h2>' +
+            '<div style="padding: 15px;">' +
+            '<p><strong>Статус:</strong> ❌ Программа не создана</p>' +
+            '<p>Программа тура будет автоматически создана при сохранении этой формы.</p>' +
+            '<p><strong>Будет создано дней:</strong> <span id="days-count">-</span></p>' +
+            '<div style="margin-top: 10px;">' +
+            '<button type="button" class="button" style="background: #ffc107; color: #856404; border: none; padding: 8px 16px; border-radius: 3px;" onclick="alert(\'Сначала сохраните тур, затем программа будет создана автоматически.\')">ℹ️ Сохраните тур для создания программы</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
+        {% endif %}
+        
+        // Добавляем блок после последнего fieldset
+        $('.module:last').after(programInfo);
+        
+        // Отслеживаем изменения в поле duration_days
+        $('#id_duration_days').on('input', function() {
+            var days = $(this).val();
+            $('#days-count').text(days || '-');
+        }).trigger('input');
+        
+        // Добавляем подсказки
+        var helpText = 
+            '<div style="background: #f0f8ff; border-left: 4px solid #007cba; padding: 10px; margin: 15px 0;">' +
+            '<strong>💡 Совет по программе тура:</strong>' +
+            '<ul style="margin: 5px 0; padding-left: 20px;">' +
+            '<li>Укажите правильное количество дней в поле "Duration days"</li>' +
+            '<li>При сохранении тура автоматически создастся базовая программа</li>' +
+            '<li>Затем можно детально настроить каждый день программы</li>' +
+            '<li>Для каждого дня можно добавить активности, время, места и другие детали</li>' +
+            '</ul>' +
+            '</div>';
+        
+        $('#tourprogram_set-group').before(helpText);
+    });
+})(django.jQuery);
+</script>
+
+<style>
+.program-status {
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.program-status.has-program {
+    background: #e8f5e8;
+    border: 1px solid #4caf50;
+}
+
+.program-status.no-program {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+}
+
+.program-actions {
+    margin-top: 10px;
+}
+
+.program-actions .button {
+    margin-right: 10px;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 3px;
+    display: inline-block;
+}
+</style>
+{% endblock %}

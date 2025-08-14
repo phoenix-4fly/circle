@@ -1,0 +1,80 @@
+[
+  {
+    "model": "agencies.agency",
+    "pk": "11111111-2222-3333-4444-555555555555",
+    "fields": {
+      "name": "GoTravel Uzbekistan",
+      "legal_name": "ООО \"GoTravel Uzbekistan\"",
+      "description": "Ведущее туристическое агентство Узбекистана, специализирующееся на внутреннем туризме",
+      "tax_number": "123456789",
+      "registration_number": "REG123456",
+      "phone": "+998901234567",
+      "email": "info@gotravel.uz",
+      "website": "https://gotravel.uz",
+      "address": "ул. Амира Темура, 123, Ташкент",
+      "city": "Ташкент",
+      "country": "Узбекистан",
+      "subscription_plan": "premium",
+      "commission_rate": "15.00",
+      "is_active": true,
+      "is_verified": true,
+      "total_sales": "50000000.00",
+      "total_tours": 25,
+      "total_clients": 150,
+      "created_at": "2024-01-01T12:00:00Z",
+      "updated_at": "2024-07-01T12:00:00Z"
+    }
+  },
+  {
+    "model": "agencies.agency",
+    "pk": "22222222-3333-4444-5555-666666666666",
+    "fields": {
+      "name": "Vezdekhod Travel",
+      "legal_name": "ООО \"Везделход Трэвел\"",
+      "description": "Молодое и динамичное агентство для активного отдыха",
+      "tax_number": "987654321",
+      "registration_number": "REG654321",
+      "phone": "+998907654321",
+      "email": "info@vezdekhod.uz",
+      "website": "https://vezdekhod.uz",
+      "address": "ул. Навои, 456, Ташкент",
+      "city": "Ташкент",
+      "country": "Узбекистан",
+      "subscription_plan": "standard",
+      "commission_rate": "12.00",
+      "is_active": true,
+      "is_verified": true,
+      "total_sales": "25000000.00",
+      "total_tours": 15,
+      "total_clients": 80,
+      "created_at": "2024-01-10T12:00:00Z",
+      "updated_at": "2024-07-10T12:00:00Z"
+    }
+  },
+  {
+    "model": "agencies.agency",
+    "pk": "33333333-4444-5555-6666-777777777777",
+    "fields": {
+      "name": "Poehali Tours",
+      "legal_name": "ООО \"Поехали Турс\"",
+      "description": "Семейные и комфортные туры по Узбекистану",
+      "tax_number": "456789123",
+      "registration_number": "REG789123",
+      "phone": "+998909876543",
+      "email": "info@poehali.uz",
+      "website": "https://poehali.uz",
+      "address": "ул. Мустакиллик, 789, Ташкент",
+      "city": "Ташкент",
+      "country": "Узбекистан",
+      "subscription_plan": "basic",
+      "commission_rate": "10.00",
+      "is_active": true,
+      "is_verified": false,
+      "total_sales": "15000000.00",
+      "total_tours": 10,
+      "total_clients": 45,
+      "created_at": "2024-02-01T12:00:00Z",
+      "updated_at": "2024-07-20T12:00:00Z"
+    }
+  }
+]

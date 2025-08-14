@@ -1,0 +1,222 @@
+[
+  {
+    "model": "tours.tour",
+    "pk": 21,
+    "fields": {
+      "title": "Хива",
+      "slug": "khiva23",
+      "agency_id": 11,
+      "description": "Desc",
+      "type_id": 3,
+      "price_from": "450000.00",
+      "base_price": "500000.00",
+      "distance_from_tashkent_km": 300.0,
+      "duration_days": 2,
+      "duration_nights": 1,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 20,
+    "fields": {
+      "title": "Самаркандд",
+      "slug": "xz",
+      "agency_id": 10,
+      "description": "Без описаниййй",
+      "type_id": 3,
+      "price_from": "450000.00",
+      "base_price": "500000.00",
+      "distance_from_tashkent_km": 300.0,
+      "duration_days": 2,
+      "duration_nights": 1,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 19,
+    "fields": {
+      "title": "Самарканд - первый тур осенью",
+      "slug": "Samarkand",
+      "agency_id": 7,
+      "description": "Самарканд – это древний город в Узбекистане, второй по величине после Ташкента, и один из старейших городов мира, расположенный в долине реки Зарафшан. Он славится своей богатой историей, архитектурными памятниками и как важный пункт на Великом Шелковом пути. Самарканд был столицей империи Тимуридов, а также крупным центром науки и культуры.",
+      "type_id": 3,
+      "price_from": "450000.00",
+      "base_price": "500000.00",
+      "distance_from_tashkent_km": 300.0,
+      "duration_days": 2,
+      "duration_nights": 1,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 18,
+    "fields": {
+      "title": "Каракумы - пустыня золотых песков",
+      "slug": "-8",
+      "agency_id": 12,
+      "description": "Путешествие по легендарной пустыне",
+      "type_id": 1,
+      "price_from": "850000.00",
+      "base_price": "850000.00",
+      "distance_from_tashkent_km": null,
+      "duration_days": 4,
+      "duration_nights": 3,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 17,
+    "fields": {
+      "title": "Жемчужины Самарканда",
+      "slug": "-7",
+      "agency_id": 10,
+      "description": "Архитектурные шедевры эпохи Тимуридов",
+      "type_id": 1,
+      "price_from": "390000.00",
+      "base_price": "390000.00",
+      "distance_from_tashkent_km": null,
+      "duration_days": 2,
+      "duration_nights": 1,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 16,
+    "fields": {
+      "title": "Восхождение на пик Чимган",
+      "slug": "-6",
+      "agency_id": 9,
+      "description": "Альпинистские маршруты для всех уровней",
+      "type_id": 1,
+      "price_from": "520000.00",
+      "base_price": "520000.00",
+      "distance_from_tashkent_km": null,
+      "duration_days": 4,
+      "duration_nights": 3,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 15,
+    "fields": {
+      "title": "Гастрономический тур по Бухаре",
+      "slug": "-5",
+      "agency_id": 7,
+      "description": "Кулинарные традиции древнего города",
+      "type_id": 1,
+      "price_from": "420000.00",
+      "base_price": "420000.00",
+      "distance_from_tashkent_km": null,
+      "duration_days": 3,
+      "duration_nights": 2,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 14,
+    "fields": {
+      "title": "Озеро Айдаркуль и юртовый лагерь",
+      "slug": "-4",
+      "agency_id": 8,
+      "description": "Ночевка в юртах под звездным небом",
+      "type_id": 1,
+      "price_from": "450000.00",
+      "base_price": "450000.00",
+      "distance_from_tashkent_km": null,
+      "duration_days": 3,
+      "duration_nights": 2,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 13,
+    "fields": {
+      "title": "Треккинг в Угам-Чаткальском парке",
+      "slug": "-3",
+      "agency_id": 11,
+      "description": "Горные походы и дикая природа",
+      "type_id": 1,
+      "price_from": "680000.00",
+      "base_price": "680000.00",
+      "distance_from_tashkent_km": null,
+      "duration_days": 5,
+      "duration_nights": 4,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 12,
+    "fields": {
+      "title": "Древняя Хива - музей под открытым небом",
+      "slug": "-2",
+      "agency_id": 12,
+      "description": "Путешествие в средневековый город",
+      "type_id": 1,
+      "price_from": "380000.00",
+      "base_price": "380000.00",
+      "distance_from_tashkent_km": null,
+      "duration_days": 2,
+      "duration_nights": 1,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 11,
+    "fields": {
+      "title": "Открой для себя Алматы",
+      "slug": "-1",
+      "agency_id": 10,
+      "description": "Современный город у подножия гор Заилийского Алатау",
+      "type_id": 1,
+      "price_from": "550000.00",
+      "base_price": "550000.00",
+      "distance_from_tashkent_km": null,
+      "duration_days": 3,
+      "duration_nights": 2,
+      "transport": "bus",
+      "is_active": true,
+      "season_start": null,
+      "season_end": null
+    }
+  }
+]

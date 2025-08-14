@@ -1,0 +1,41 @@
+[
+  {
+    "model": "tours.story",
+    "pk": 4,
+    "fields": {
+      "tour_id": 17,
+      "title": "🔥 Жемчужины Самар...",
+      "description": "Новое предложение от Go Travel!",
+      "order": 0,
+      "is_active": true,
+      "image_id": 9,
+      "video_id": null
+    }
+  },
+  {
+    "model": "tours.story",
+    "pk": 5,
+    "fields": {
+      "tour_id": 18,
+      "title": "🔥 Каракумы - пуст...",
+      "description": "Новое предложение от Poehali!",
+      "order": 1,
+      "is_active": true,
+      "image_id": 8,
+      "video_id": null
+    }
+  },
+  {
+    "model": "tours.story",
+    "pk": 6,
+    "fields": {
+      "tour_id": 13,
+      "title": "🔥 Треккинг в Угам...",
+      "description": "Новое предложение от Tracker!",
+      "order": 2,
+      "is_active": true,
+      "image_id": 7,
+      "video_id": null
+    }
+  }
+]

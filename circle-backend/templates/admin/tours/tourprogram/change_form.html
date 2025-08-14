@@ -1,0 +1,95 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+
+{% block admin_change_form_document_ready %}
+{{ block.super }}
+<script type="text/javascript">
+(function($) {
+    $(document).ready(function() {
+        // Автоматическое заполнение номеров дней
+        function updateDayNumbers() {
+            $('.days .form-row').each(function(index) {
+                var dayInput = $(this).find('input[name$="-day_number"]');
+                if (dayInput.val() === '' || dayInput.val() === '0') {
+                    dayInput.val(index + 1);
+                }
+                
+                // Автоматически заполняем title если пустой
+                var titleInput = $(this).find('input[name$="-title"]');
+                if (titleInput.val() === '') {
+                    titleInput.val('День ' + (index + 1));
+                }
+            });
+        }
+        
+        // Запускаем при загрузке
+        updateDayNumbers();
+        
+        // Запускаем при добавлении новых форм
+        $('.add-row a').click(function() {
+            setTimeout(updateDayNumbers, 100);
+        });
+        
+        // Добавляем стили для лучшего отображения
+        $('.days .form-row').each(function() {
+            $(this).addClass('program-day-form');
+        });
+        
+        // Кнопка быстрого добавления дня
+        if ($('.days .add-row').length > 0) {
+            $('.days .add-row').before(
+                '<div class="quick-add-day" style="margin: 10px 0; padding: 10px; background: #f8f9fa; border: 1px dashed #dee2e6; border-radius: 4px;">' +
+                '<p style="margin: 0; color: #6c757d; font-size: 14px;">' +
+                '<strong>💡 Совет:</strong> Дни программы будут автоматически пронумерованы. ' +
+                'Для удобства можно сначала создать все дни, а потом заполнить детали.' +
+                '</p>' +
+                '</div>'
+            );
+        }
+    });
+})(django.jQuery);
+</script>
+
+<style>
+.program-day-form {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #fafafa;
+}
+
+.program-day-form:hover {
+    border-color: #007cba;
+    background: #f5f5f5;
+}
+
+.program-day-form .form-row {
+    margin-bottom: 10px;
+}
+
+.program-day-form h3 {
+    color: #007cba;
+    margin-bottom: 15px;
+}
+
+.quick-add-day {
+    text-align: center;
+}
+
+.days .add-row {
+    background: #007cba;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    margin: 10px 0;
+}
+
+.days .add-row:hover {
+    background: #005a87;
+    color: white;
+}
+</style>
+{% endblock %}
